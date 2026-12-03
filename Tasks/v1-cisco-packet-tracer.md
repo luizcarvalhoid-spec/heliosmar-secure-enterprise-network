@@ -1,0 +1,65 @@
+# V1 — Cisco Packet Tracer | Checklist
+
+**Status:** não iniciada. Objetivo: entregar a rede HeliosMar funcional e protegida, com evidências dos testes.
+
+## Fase 1 — Planejar
+
+- [ ] V1-01 Instalar/abrir o Cisco Packet Tracer e registrar a versão.
+- [ ] V1-02 Confirmar quais modelos ASA, roteadores, switches e APs estão disponíveis.
+- [ ] V1-03 Revisar o inventário de setores, equipamentos e serviços.
+- [ ] V1-04 Validar o plano de VLANs, sub-redes, gateways e IPs fixos.
+- [ ] V1-05 Conferir as ligações físicas e zonas do diagrama antes de montar.
+- [ ] V1-06 Revisar a matriz de acesso: origem, destino, protocolo e ação.
+
+## Fase 2 — LAN, VLANs e VLSM
+
+- [ ] V1-07 Inserir R-CORE, switch core, dois switches de acesso e PCs de teste.
+- [ ] V1-08 Criar VLANs 10, 20, 50, 60 e 99 nos switches apropriados.
+- [ ] V1-09 Configurar portas access e trunks necessários, sem usar VLAN 1 para usuários.
+- [ ] V1-10 Configurar IP, máscara e gateway nas máquinas de teste.
+- [ ] V1-11 Validar VLANs e trunks com comandos `show` e screenshots.
+- [ ] V1-12 Salvar uma cópia funcional do arquivo `.pkt`.
+
+## Fase 3 — Roteamento e WAN
+
+- [ ] V1-13 Configurar subinterfaces 802.1Q no R-CORE para VLANs de usuários.
+- [ ] V1-14 Configurar link de trânsito ao firewall interno e rotas internas.
+- [ ] V1-15 Montar roteador ISP, host externo e servidor web externo.
+- [ ] V1-16 Configurar trânsito ao firewall externo, rotas e NAT necessários.
+- [ ] V1-17 Comprovar conectividade básica antes de endurecer políticas.
+
+## Fase 4 — Firewalls, DMZ e servidores
+
+- [ ] V1-18 Validar capacidade do ASA externo para inside/outside/DMZ no simulador.
+- [ ] V1-19 Criar DMZ e conectar Portal do Cliente.
+- [ ] V1-20 Publicar somente o serviço web necessário na DMZ e testar externamente.
+- [ ] V1-21 Bloquear Internet → redes internas e confirmar com teste.
+- [ ] V1-22 Ligar firewall interno entre R-CORE e rede de servidores.
+- [ ] V1-23 Configurar rotas de retorno, evitando caminhos que desviem do firewall.
+- [ ] V1-24 Aplicar regras específicas para Engenharia, Financeiro e Gestão.
+- [ ] V1-25 Aplicar ACLs de isolamento entre VLANs de usuários e visitantes.
+
+## Fase 5 — WLAN e hardening
+
+- [ ] V1-26 Configurar AP corporativo na VLAN 60.
+- [ ] V1-27 Configurar AP visitantes na VLAN 99.
+- [ ] V1-28 Validar que visitantes navegam na Internet simulada e não alcançam redes internas.
+- [ ] V1-29 Proteger acesso administrativo por SSH, restrito à VLAN 50.
+- [ ] V1-30 Desabilitar portas sem uso e endurecer trunks/portas access.
+- [ ] V1-31 Testar Port Security, DHCP Snooping e BPDU Guard **somente se suportados**.
+- [ ] V1-32 Testar Syslog básico e registrar exatamente o que o simulador entrega.
+
+## Fase 6 — Testes, investigação e publicação
+
+- [ ] V1-33 Executar T01–T09 do [plano de testes](../docs/06-security-validation-plan.md).
+- [ ] V1-34 Registrar prints, origem, destino, portas, resultado esperado e observado.
+- [ ] V1-35 Criar relatório SOC-001 de tentativa simulada de acesso indevido.
+- [ ] V1-36 Exportar e revisar as configurações de roteadores, switches e firewalls.
+- [ ] V1-37 Finalizar documentação, limitações e lições aprendidas em linguagem simples.
+- [ ] V1-38 Salvar a versão final do `.pkt` e verificar que abre corretamente.
+- [ ] V1-39 Atualizar o README com evidências reais, não resultados presumidos.
+- [ ] V1-40 Publicar release `v1.0-cisco-architecture` **somente após validação**.
+
+## Critério de conclusão
+
+A V1 estará pronta quando outra pessoa conseguir abrir o arquivo, entender a topologia, reproduzir os testes de permissão e bloqueio e ler o que funcionou ou não.
