@@ -1,10 +1,10 @@
 # V1 — Cisco Packet Tracer | Checklist
 
-**Status:** não iniciada. Objetivo: entregar a rede HeliosMar funcional e protegida, com evidências dos testes.
+**Status:** em andamento — primeira montagem visualizada; link R-CORE ↔ switch e nomes de exibição pendentes de ajuste. Objetivo: entregar a rede HeliosMar funcional e protegida, com evidências dos testes.
 
 ## Fase 1 — Planejar
 
-- [ ] V1-01 Instalar/abrir o Cisco Packet Tracer e registrar a versão.
+- [x] V1-01 Instalar/abrir o Cisco Packet Tracer e registrar a versão. (9.0.1, identificado na captura de tela)
 - [ ] V1-02 Confirmar quais modelos ASA, roteadores, switches e APs estão disponíveis.
 - [ ] V1-03 Revisar o inventário de setores, equipamentos e serviços.
 - [ ] V1-04 Validar o plano de VLANs, sub-redes, gateways e IPs fixos.
