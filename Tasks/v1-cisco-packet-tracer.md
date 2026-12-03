@@ -49,11 +49,19 @@
 
 ## Fase 3 — Roteamento e WAN
 
-- [ ] V1-13 Configurar subinterfaces 802.1Q no R-CORE para VLANs de usuários.
+- [x] V1-13 Configurar subinterfaces 802.1Q no R-CORE para VLANs de usuários. (VLANs iniciais 10/20/50 validadas; ampliação para WLAN na fase correspondente)
 - [ ] V1-14 Configurar link de trânsito ao firewall interno e rotas internas.
 - [ ] V1-15 Montar roteador ISP, host externo e servidor web externo.
 - [ ] V1-16 Configurar trânsito ao firewall externo, rotas e NAT necessários.
 - [ ] V1-17 Comprovar conectividade básica antes de endurecer políticas.
+
+## Registro de validação — Router-on-a-Stick
+
+- Captura de `show ip interface brief`: Gi0/0 e subinterfaces Gi0/0.10, Gi0/0.20 e Gi0/0.50 em `up/up`, IPs 192.168.10.1, 192.168.20.1 e 192.168.50.1.
+- `copy running-config startup-config` confirmou gravação `[OK]` no R-CORE.
+- Ping Financeiro → gateway 192.168.10.1: **4/4 respostas, 0% perda**.
+- Ping Financeiro → Engenharia 192.168.20.10: **3/4 respostas, 25% perda no primeiro teste**. Suspeita de resolução ARP; repetir para validar estabilidade.
+- IP e gateway do PC de Gestão ainda precisam de confirmação. Controles de acesso entre setores ainda não foram aplicados.
 
 ## Fase 4 — Firewalls, DMZ e servidores
 
