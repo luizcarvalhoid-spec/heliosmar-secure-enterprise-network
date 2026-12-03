@@ -39,6 +39,14 @@
 - A associação das três portas de acesso está correta; ainda falta confirmar trunks e demais VLANs do projeto.
 - As tarefas abrangentes V1-08 e V1-09 permanecem abertas até concluir VLANs 60/99 e os trunks necessários.
 
+## Registro de validação — Trunk Gi0/1
+
+- Captura de `show interfaces trunk` confirma Gi0/1 em modo `on`, encapsulamento `802.1Q`, status `trunking`.
+- VLANs permitidas e ativas no trunk: 10, 20 e 50. STP encaminhando nas três VLANs.
+- `copy running-config startup-config` retornou `[OK]`.
+- Configuração do trunk inicial validada; V1-09 permanece aberta até os demais trunks da arquitetura estarem configurados.
+- Próximo passo: subinterfaces 802.1Q no R-CORE e IPs nos PCs; testar gateways.
+
 ## Fase 3 — Roteamento e WAN
 
 - [ ] V1-13 Configurar subinterfaces 802.1Q no R-CORE para VLANs de usuários.
