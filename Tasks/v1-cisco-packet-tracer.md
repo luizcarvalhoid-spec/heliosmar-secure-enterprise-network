@@ -18,6 +18,12 @@
 - [ ] V1-05 Conferir as ligações físicas e zonas do diagrama antes de montar.
 - [ ] V1-06 Revisar a matriz de acesso: origem, destino, protocolo e ação.
 
+## Registro de validação — VLANs iniciais
+
+- Captura de `show vlan brief`: VLAN 10 FINANCEIRO, VLAN 20 ENGENHARIA e VLAN 50 GESTAO criadas e ativas no SW-CORE.
+- Portas Fa0/1–Fa0/3 ainda aparecem na VLAN 1; associação às VLANs ainda pendente.
+- **V1-08 continua pendente** porque VLANs 60 e 99 não foram criadas.
+
 ## Fase 2 — LAN, VLANs e VLSM
 
 - [ ] V1-07 Inserir R-CORE, switch core, dois switches de acesso e PCs de teste.
