@@ -63,6 +63,15 @@
 - Ping Financeiro → Engenharia 192.168.20.10: **3/4 respostas, 25% perda no primeiro teste**. Suspeita de resolução ARP; repetir para validar estabilidade.
 - IP e gateway do PC de Gestão ainda precisam de confirmação. Controles de acesso entre setores ainda não foram aplicados.
 
+## Registro de validação — Três VLANs comunicando
+
+- Capturas do PC-GESTAO-01: ping 192.168.50.1, 192.168.10.10 e 192.168.20.10 com **4/4 respostas** cada.
+- Captura do PC-FIN-01: ping 192.168.10.1 e 192.168.20.10 com **4/4 respostas** cada.
+- Total dos cinco testes atuais: **20/20 respostas**, nenhuma perda observada.
+- O primeiro comando do PC-GESTAO-01 foi digitado de forma concatenada e retornou `Invalid Command`; testes seguintes executados corretamente.
+- Router-on-a-Stick está funcional para as VLANs 10/20/50. **Ainda não há ACL de separação entre setores**, e não se consideram todas as VLANs futuras implementadas.
+- Antes de introduzir ACLs, preservar uma cópia funcional do `.pkt` e da configuração do roteador.
+
 ## Fase 4 — Firewalls, DMZ e servidores
 
 - [ ] V1-18 Validar capacidade do ASA externo para inside/outside/DMZ no simulador.
