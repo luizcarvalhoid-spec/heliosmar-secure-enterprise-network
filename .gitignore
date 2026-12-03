@@ -1,0 +1,16 @@
+# Arquivos pessoais e temporários
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+*.log
+.env
+.env.*
+!.env.example
+**/secrets/
+**/credentials/
+**/private-keys/
+# Logs e dados locais que possam conter informações sensíveis
+*.pcap
+*.pcapng
