@@ -2,6 +2,13 @@
 
 **Status:** em andamento — primeira montagem visualizada; link R-CORE ↔ switch e nomes de exibição pendentes de ajuste. Objetivo: entregar a rede HeliosMar funcional e protegida, com evidências dos testes.
 
+## Registro de progresso — 2026-12-03
+
+- Confirmado por captura de CLI: roteador `R-CORE`, interface `GigabitEthernet0/0` em `up/up`, ainda sem endereço IP (`unassigned`).
+- Outras interfaces do roteador permanecem desativadas, conforme esperado nesta fase.
+- **Ainda pendente de confirmação:** gravação da configuração (`copy running-config startup-config`), nome de exibição do switch e configuração das VLANs 10, 20 e 50.
+- Próximo teste: `show vlan brief` e `show interfaces trunk` no `SW-CORE`.
+
 ## Fase 1 — Planejar
 
 - [x] V1-01 Instalar/abrir o Cisco Packet Tracer e registrar a versão. (9.0.1, identificado na captura de tela)
