@@ -33,6 +33,12 @@
 - [ ] V1-11 Validar VLANs e trunks com comandos `show` e screenshots.
 - [ ] V1-12 Salvar uma cópia funcional do arquivo `.pkt`.
 
+## Registro de validação — Portas de acesso
+
+- Captura de `show vlan brief` confirma: Fa0/1 na VLAN 10, Fa0/2 na VLAN 20 e Fa0/3 na VLAN 50.
+- A associação das três portas de acesso está correta; ainda falta confirmar trunks e demais VLANs do projeto.
+- As tarefas abrangentes V1-08 e V1-09 permanecem abertas até concluir VLANs 60/99 e os trunks necessários.
+
 ## Fase 3 — Roteamento e WAN
 
 - [ ] V1-13 Configurar subinterfaces 802.1Q no R-CORE para VLANs de usuários.
