@@ -72,6 +72,15 @@
 - Router-on-a-Stick está funcional para as VLANs 10/20/50. **Ainda não há ACL de separação entre setores**, e não se consideram todas as VLANs futuras implementadas.
 - Antes de introduzir ACLs, preservar uma cópia funcional do `.pkt` e da configuração do roteador.
 
+## Registro de validação — ACL Financeiro
+
+- Capturas de CLI e PC-FIN-01: `ACL-FINANCEIRO-IN` na subinterface da VLAN 10, com `deny ip 192.168.10.0 0.0.0.31 192.168.20.0 0.0.0.63` e `permit ip any any`.
+- Ping `192.168.10.10 → 192.168.20.10`: 4 pacotes enviados, 0 recebidos (bloqueio esperado).
+- Ping `192.168.10.10 → 192.168.10.1`: 4/4 respostas (gateway acessível).
+- `show access-lists ACL-FINANCEIRO-IN` registrou 4 matches na regra deny e 4 na permit.
+- Este é um controle didático **parcial**, não uma política final de privilégio mínimo; demais segmentos e regras continuam pendentes.
+- Próximos testes: verificar a direção inversa (Engenharia → Financeiro), salvar a configuração e documentar o comportamento assimétrico.
+
 ## Fase 4 — Firewalls, DMZ e servidores
 
 - [ ] V1-18 Validar capacidade do ASA externo para inside/outside/DMZ no simulador.
