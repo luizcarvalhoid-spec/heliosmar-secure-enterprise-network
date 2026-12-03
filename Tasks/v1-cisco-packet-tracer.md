@@ -81,6 +81,13 @@
 - Este é um controle didático **parcial**, não uma política final de privilégio mínimo; demais segmentos e regras continuam pendentes.
 - Próximos testes: verificar a direção inversa (Engenharia → Financeiro), salvar a configuração e documentar o comportamento assimétrico.
 
+## Registro de validação — ACL sentido inverso
+
+- Captura de PC-ENG-01: ping de `192.168.20.10` para `192.168.10.10` teve 4 requisições e **0 respostas (100% perda)**.
+- Contador de `ACL-FINANCEIRO-IN` na regra `deny ip 192.168.10.0 0.0.0.31 192.168.20.0 0.0.0.63` aumentou de **4 para 8 matches**; `permit ip any any` permaneceu em 4.
+- Interpretação consistente com respostas ICMP da VLAN 10 bloqueadas ao ingressarem em `Gi0/0.10`. A ACL é stateless; os dois sentidos de teste não equivalem a políticas bidirecionais independentes.
+- Ainda não foi comprovado salvamento da configuração após aplicação da ACL; manter pendente.
+
 ## Fase 4 — Firewalls, DMZ e servidores
 
 - [ ] V1-18 Validar capacidade do ASA externo para inside/outside/DMZ no simulador.
