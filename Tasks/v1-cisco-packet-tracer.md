@@ -88,6 +88,13 @@
 - Interpretação consistente com respostas ICMP da VLAN 10 bloqueadas ao ingressarem em `Gi0/0.10`. A ACL é stateless; os dois sentidos de teste não equivalem a políticas bidirecionais independentes.
 - Ainda não foi comprovado salvamento da configuração após aplicação da ACL; manter pendente.
 
+## Registro de montagem — ASA interno
+
+- Captura da topologia mostra ASA 5505 inserido ao lado direito do R-CORE, ainda sem cabos, conforme solicitado para validação.
+- Captura do terminal do ASA mostra o processo de boot; inicialização completa e interfaces ainda **não confirmadas**.
+- Próximo passo: aguardar o prompt do ASA e verificar `show version` e `show interface ip brief` (se suportado).
+- Nenhuma tarefa de firewall configurado ou testado foi marcada como concluída.
+
 ## Fase 4 — Firewalls, DMZ e servidores
 
 - [ ] V1-18 Validar capacidade do ASA externo para inside/outside/DMZ no simulador.
