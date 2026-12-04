@@ -102,6 +102,14 @@
 - Decisão de arquitetura: ASA interno com duas VLANs, uma de trânsito (outside) e outra para servidores (inside), sem trunk. R-CORE manterá suas subinterfaces 802.1Q no enlace existente com SW-CORE.
 - Nenhum cabo nem endereço de trânsito/servidor do ASA foram validados nesta etapa. Configuração do firewall segue pendente.
 
+## Registro de montagem — Rede de servidores conectada
+
+- Captura mostra FW-INT-ASA ligado ao SW-SERVERS, com SRV-ERP, SRV-MONITOR e SRV-SYSLOG conectados ao switch.
+- Enlace R-CORE ↔ ASA aparece vermelho na topologia, ainda sem comunicação validada.
+- Próximo passo: configurar Gi0/1 do R-CORE e Vlan2/Ethernet0/0 do ASA na rede de trânsito 10.255.0.4/30.
+- Endereços IP dos servidores, interface inside e regras de firewall ainda não foram validados.
+- Não marcar V1-22 como concluída até configurar e testar o caminho interno.
+
 ## Fase 4 — Firewalls, DMZ e servidores
 
 - [ ] V1-18 Validar capacidade do ASA externo para inside/outside/DMZ no simulador.
