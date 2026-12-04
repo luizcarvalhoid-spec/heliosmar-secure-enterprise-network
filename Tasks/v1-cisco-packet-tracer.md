@@ -95,6 +95,13 @@
 - Próximo passo: aguardar o prompt do ASA e verificar `show version` e `show interface ip brief` (se suportado).
 - Nenhuma tarefa de firewall configurado ou testado foi marcada como concluída.
 
+## Registro de verificação — ASA 5505 e licença
+
+- Saída real de `show version`: ASA 5505, ASA Software 8.4(2), licença Base; 8 interfaces Ethernet, até 3 VLANs com DMZ restrita, 0 portas trunk, 10 hosts internos.
+- Saída de `show interface ip brief`: Ethernet0/0–0/7 em down/down; interfaces Vlan1 (192.168.1.1) e Vlan2 (DHCP sem endereço), protocolo down.
+- Decisão de arquitetura: ASA interno com duas VLANs, uma de trânsito (outside) e outra para servidores (inside), sem trunk. R-CORE manterá suas subinterfaces 802.1Q no enlace existente com SW-CORE.
+- Nenhum cabo nem endereço de trânsito/servidor do ASA foram validados nesta etapa. Configuração do firewall segue pendente.
+
 ## Fase 4 — Firewalls, DMZ e servidores
 
 - [ ] V1-18 Validar capacidade do ASA externo para inside/outside/DMZ no simulador.
